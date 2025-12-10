@@ -6,23 +6,21 @@
 </head>
 <body>
     <div class="card">
-        <h1>Hyperoperation Calculator</h1>
-        <form method="POST">
-            <input type="number" name="x" placeholder="Enter first number" required>
-            <input type="number" name="y" placeholder="Enter second number" required>
-            <select name="operation">
-                <option value="1">Addition (x + y)</option>
-                <option value="2">Multiplication (x * y)</option>
-                <option value="3">Exponentiation (x ^ y)</option>
-                <option value="4">Tetration (x ^^ y)</option>
-                <option value="5">Pentation (x ↑↑↑ y)</option>
-            </select>
-            <button type="submit">Calculate</button>
-        </form>
-
-        {% if result is not none %}
-            <div class="result">Result: {{ result }}</div>
-        {% endif %}
-    </div>
+        <h2>Hyperoperation Calculator</h2>
+    
+        <input id="a" type="number" placeholder="Enter A">
+        <input id="b" type="number" placeholder="Enter B">
+    
+        <select id="op">
+            <option value="add">Addition</option>
+            <option value="mul">Multiplication</option>
+            <option value="pow">Power</option>
+            <option value="tetration">Tetration</option>
+        </select>
+    
+        <button onclick="calculate()">Calculate</button>
+    
+        <div class="result" id="result"></div>
+    </div>    
 </body>
 </html>

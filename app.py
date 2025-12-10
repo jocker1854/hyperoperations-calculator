@@ -25,7 +25,16 @@ def index():
             x = int(request.form["x"])
             y = int(request.form["y"])
             op = int(request.form["operation"])
-            result = hyper(x, y, op)
+            res = hyper(x, y, op)
+
+            # Scientific notation if longer than 10 digits (no trailing zeros)
+            if abs(res) > 9999999999:
+                result = "{:g}".format(res)
+            else:
+                result = res
+
+        except RecursionError:
+            result = "Error: Number too large!"
         except Exception as e:
             result = f"Error: {e}"
     return render_template("index.html", result=result)

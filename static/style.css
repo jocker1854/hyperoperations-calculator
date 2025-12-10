@@ -20,17 +20,21 @@ body {
 }
 
 /* Inputs and select styling */
-input[type=number], select {
+input[type=number],
+select {
     width: 100%;
     padding: 12px 15px;
     margin: 10px 0;
     border: 1px solid #ccc;
     border-radius: 10px;
     font-size: 16px;
-    transition: all 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    caret-color: black;  /* cursor color */
 }
 
-input[type=number]:focus, select:focus {
+/* Focus style */
+input[type=number]:focus,
+select:focus {
     border-color: #667eea;
     box-shadow: 0 0 5px rgba(102,126,234,0.5);
     outline: none;
@@ -52,6 +56,10 @@ button {
 button:hover {
     background-color: #764ba2;
     transform: scale(1.05);
+}
+
+button:focus {
+    outline: none;
 }
 
 /* Result styling */
