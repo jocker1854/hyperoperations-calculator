@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hyperoperation Calculator</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>Hyperoperation Calculator</h1>
+        <form method="POST">
+            <input type="number" name="x" placeholder="Enter first number" required>
+            <input type="number" name="y" placeholder="Enter second number" required>
+            <select name="operation">
+                <option value="1">Addition (x + y)</option>
+                <option value="2">Multiplication (x * y)</option>
+                <option value="3">Exponentiation (x ^ y)</option>
+                <option value="4">Tetration (x ^^ y)</option>
+                <option value="5">Pentation (x ↑↑↑ y)</option>
+            </select>
+            <button type="submit">Calculate</button>
+        </form>
+
+        {% if result is not none %}
+            <div class="result">Result: {{ result }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
